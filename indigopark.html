@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indigo Park - Portal de Acesso</title>
+    <style>
+        :root {
+            --bg-dark: #130b1c;
+            --card-bg: #1e132b;
+            --purple-primary: #7c3aed;
+            --purple-hover: #6d28d9;
+            --red-scarf: #e11d48;
+            --gold-accent: #fbbf24;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at top, #29183d 0%, var(--bg-dark) 70%);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .top-nav {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .top-nav a {
+            color: var(--gold-accent);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 16px;
+            border: 1px solid var(--gold-accent);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .top-nav a:hover {
+            background-color: var(--gold-accent);
+            color: var(--bg-dark);
+        }
+
+        .portal-container {
+            background-color: var(--card-bg);
+            border: 2px solid #3b2454;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 440px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .logo-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo-header h1 {
+            color: var(--gold-accent);
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .role-switcher {
+            display: flex;
+            background-color: #130b1c;
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 25px;
+            border: 1px solid #3b2454;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 7px;
+            transition: all 0.3s;
+        }
+
+        .role-btn.active {
+            background-color: var(--purple-primary);
+            color: white;
+        }
+
+        .role-btn.admin-active {
+            background-color: var(--red-scarf);
+            color: white;
+        }
+
+        .sub-tabs {
+            display: flex;
+            justify-content: space-around;
+            border-bottom: 1px solid #3b2454;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+
+        .sub-tab {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 5px;
+        }
+
+        .sub-tab.active {
+            color: var(--gold-accent);
+            border-bottom: 2px solid var(--gold-accent);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #3b2454;
+            background-color: #130b1c;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--purple-primary);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--purple-primary);
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--purple-hover);
+        }
+
+        .btn-admin {
+            background-color: var(--red-scarf);
+        }
+
+        .btn-admin:hover {
+            background-color: #be123c;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .alert-box {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            text-align: center;
+            display: none;
+        }
+
+        .alert-success {
+            background-color: rgba(16, 185, 129, 0.2);
+            border: 1px solid #10b981;
+            color: #6ee7b7;
+        }
+
+        .alert-error {
+            background-color: rgba(225, 29, 72, 0.2);
+            border: 1px solid #e11d48;
+            color: #fda4af;
+        }
+
+        .admin-warning {
+            background-color: rgba(225, 29, 72, 0.15);
+            border-left: 3px solid var(--red-scarf);
+            padding: 10px;
+            font-size: 0.8rem;
+            color: #fda4af;
+            margin-bottom: 15px;
+        }
+
+        .session-panel {
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .session-panel h3 {
+            color: var(--gold-accent);
+            margin-bottom: 10px;
+        }
+
+        .session-panel p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <a href="rambley_indigopark.html">🚂 Conhecer o Rambley</a>
+    </div>
+
+    <div class="portal-container">
+        <div class="logo-header">
+            <h1>Indigo Park</h1>
+            <p>Sistema de Bilheteira &amp; Gestão do Parque</p>
+        </div>
+
+        <div id="authWrapper">
+            <div class="role-switcher">
+                <button class="role-btn active" id="btnRoleClient" onclick="switchRole('client')">🎟️ Área de Cliente</button>
+                <button class="role-btn" id="btnRoleAdmin" onclick="switchRole('admin')">🛡️ Acesso Admin</button>
+            </div>
+
+            <!-- SECÇÃO CLIENTE -->
+            <div id="clientSection">
+                <div class="sub-tabs">
+                    <button class="sub-tab active" id="tabLogin" onclick="switchClientTab('login', this)">Entrar</button>
+                    <button class="sub-tab" id="tabRegister" onclick="switchClientTab('register', this)">Registar</button>
+                    <button class="sub-tab" id="tabForgot" onclick="switchClientTab('forgot', this)">Esqueci a Senha</button>
+                </div>
+
+                <!-- Formulário Login Cliente -->
+                <form id="formLogin" onsubmit="loginClient(event)">
+                    <div class="form-group">
+                        <label>E-mail do Visitante</label>
+                        <input type="email" id="loginEmail" placeholder="visitante@indigopark.pt" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Palavra-passe</label>
+                        <input type="password" id="loginPass" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Entrar no Parque</button>
+                </form>
+
+                <!-- Formulário Registo Cliente -->
+                <form id="formRegister" class="hidden" onsubmit="registerClient(event)">
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="regName" placeholder="Ex: Edson Silva" required>
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email" id="regEmail" placeholder="exemplo@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Criar Palavra-passe (mín. 6 caracteres)</label>
+                        <input type="password" id="regPass" minlength="6" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Criar Conta de Visitante</button>
+                </form>
+
+                <!-- Formulário Esqueci a Senha -->
+                <form id="formForgot" class="hidden" onsubmit="recoverClient(event)">
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
+                        Insere o teu e-mail registado e define uma nova palavra-passe para a tua conta.
+                    </p>
+                    <div class="form-group">
+                        <label>E-mail Registado</label>
+                        <input type="email" id="forgotEmail" placeholder="visitante@indigopark.pt" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nova Palavra-passe (mín. 6 caracteres)</label>
+                        <input type="password" id="forgotNewPass" minlength="6" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Redefinir Palavra-passe</button>
+                </form>
+            </div>
+
+            <!-- SECÇÃO ADMIN -->
+            <div id="adminSection" class="hidden">
+                <div class="admin-warning">
+                    ⚠️ <strong>Acesso Restrito:</strong> Credenciais padrão de demonstração:<br>
+                    ID: <code>IND-0042</code> | Chave: <code>rambley123</code>
+                </div>
+                <form id="formAdmin" onsubmit="loginAdmin(event)">
+                    <div class="form-group">
+                        <label>ID de Funcionário</label>
+                        <input type="text" id="adminId" placeholder="IND-0042" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Código de Segurança / Chave IA</label>
+                        <input type="password" id="adminKey" placeholder="••••••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-submit btn-admin">Aceder ao Terminal Admin</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- PAINEL DE SESSÃO ATIVA -->
+        <div id="sessionPanel" class="session-panel hidden">
+            <h3 id="sessionTitle">Sessão Iniciada</h3>
+            <p id="sessionDetails"></p>
+            <button class="btn-submit btn-admin" onclick="logout()">Terminar Sessão</button>
+        </div>
+
+        <div id="feedbackMsg" class="alert-box"></div>
+    </div>
+
+    <script>
+        const STORAGE_USERS_KEY = 'indigopark_users';
+        const STORAGE_SESSION_KEY = 'indigopark_active_session';
+
+        function getUsers() {
+            return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY)) || [];
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+        }
+
+        function showFeedback(message, isError = false) {
+            const box = document.getElementById('feedbackMsg');
+            box.textContent = message;
+            box.className = 'alert-box ' + (isError ? 'alert-error' : 'alert-success');
+            box.style.display = 'block';
+        }
+
+        function hideFeedback() {
+            document.getElementById('feedbackMsg').style.display = 'none';
+        }
+
+        function switchRole(role) {
+            const clientSec = document.getElementById('clientSection');
+            const adminSec = document.getElementById('adminSection');
+            const btnClient = document.getElementById('btnRoleClient');
+            const btnAdmin = document.getElementById('btnRoleAdmin');
+            hideFeedback();
+
+            if (role === 'client') {
+                clientSec.classList.remove('hidden');
+                adminSec.classList.add('hidden');
+                btnClient.classList.add('active');
+                btnAdmin.classList.remove('admin-active');
+            } else {
+                clientSec.classList.add('hidden');
+                adminSec.classList.remove('hidden');
+                btnClient.classList.remove('active');
+                btnAdmin.classList.add('admin-active');
+            }
+        }
+
+        function switchClientTab(tab, element) {
+            document.getElementById('formLogin').classList.add('hidden');
+            document.getElementById('formRegister').classList.add('hidden');
+            document.getElementById('formForgot').classList.add('hidden');
+            hideFeedback();
+
+            document.querySelectorAll('.sub-tab').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+
+            if (tab === 'login') document.getElementById('formLogin').classList.remove('hidden');
+            if (tab === 'register') document.getElementById('formRegister').classList.remove('hidden');
+            if (tab === 'forgot') document.getElementById('formForgot').classList.remove('hidden');
+        }
+
+        function registerClient(event) {
+            event.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const pass = document.getElementById('regPass').value;
+
+            const users = getUsers();
+            if (users.some(u => u.email === email)) {
+                showFeedback('Este e-mail já está registado no Indigo Park!', true);
+                return;
+            }
+
+            users.push({ name, email, pass, cuffId: 'CUFF-' + Math.floor(1000 + Math.random() * 9000) });
+            saveUsers(users);
+
+            event.target.reset();
+            switchClientTab('login', document.getElementById('tabLogin'));
+            showFeedback('Conta criada com sucesso! Já podes entrar com os teus dados.');
+        }
+
+        function loginClient(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const pass = document.getElementById('loginPass').value;
+
+            const users = getUsers();
+            const user = users.find(u => u.email === email && u.pass === pass);
+
+            if (!user) {
+                showFeedback('E-mail ou palavra-passe incorretos. Verifica os dados ou cria conta.', true);
+                return;
+            }
+
+            const session = { role: 'client', name: user.name, email: user.email, cuffId: user.cuffId };
+            localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(session));
+            event.target.reset();
+            renderSession();
+        }
+
+        function recoverClient(event) {
+            event.preventDefault();
+            const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
+            const newPass = document.getElementById('forgotNewPass').value;
+
+            const users = getUsers();
+            const userIndex = users.findIndex(u => u.email === email);
+
+            if (userIndex === -1) {
+                showFeedback('Não encontrámos nenhuma conta registada com esse e-mail.', true);
+                return;
+            }
+
+            users[userIndex].pass = newPass;
+            saveUsers(users);
+
+            event.target.reset();
+            switchClientTab('login', document.getElementById('tabLogin'));
+            showFeedback('Palavra-passe atualizada! Já podes iniciar sessão.');
+        }
+
+        function loginAdmin(event) {
+            event.preventDefault();
+            const id = document.getElementById('adminId').value.trim().toUpperCase();
+            const key = document.getElementById('adminKey').value;
+
+            if (id === 'IND-0042' && key === 'rambley123') {
+                const session = { role: 'admin', id: id, totalClients: getUsers().length };
+                localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(session));
+                event.target.reset();
+                renderSession();
+            } else {
+                showFeedback('Credenciais administrativas inválidas! Acesso negado.', true);
+            }
+        }
+
+        function renderSession() {
+            const raw = localStorage.getItem(STORAGE_SESSION_KEY);
+            const authWrapper = document.getElementById('authWrapper');
+            const sessionPanel = document.getElementById('sessionPanel');
+            hideFeedback();
+
+            if (!raw) {
+                authWrapper.classList.remove('hidden');
+                sessionPanel.classList.add('hidden');
+                return;
+            }
+
+            const session = JSON.parse(raw);
+            authWrapper.classList.add('hidden');
+            sessionPanel.classList.remove('hidden');
+
+            if (session.role === 'client') {
+                document.getElementById('sessionTitle').textContent = `🦝 Bem-vindo, ${session.name}!`;
+                document.getElementById('sessionDetails').innerHTML = `E-mail: <strong>${session.email}</strong><br>Critter Cuff Ativo: <strong>${session.cuffId}</strong>`;
+            } else {
+                const total = getUsers().length;
+                document.getElementById('sessionTitle').textContent = `🛡️ Terminal Admin (${session.id})`;
+                document.getElementById('sessionDetails').innerHTML = `Sistema IA Rambley: <strong>Online</strong><br>Visitantes registados no navegador: <strong>${total}</strong>`;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem(STORAGE_SESSION_KEY);
+            renderSession();
+            showFeedback('Sessão terminada com sucesso.');
+        }
+
+        window.addEventListener('DOMContentLoaded', renderSession);
+    </script>
+</body>
+</html>
